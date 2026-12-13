@@ -72,6 +72,11 @@ if(form){
                 
                 // Reload or redirect to trigger the router's bypass
                 window.location.reload(); 
+            }else if(statusData.success && statusData.status === 'PENDING'){
+                clearInterval(pollInterval); // Stop polling
+                alert("Payment Failed. Please check your phone and try again.");
+                payButton.disabled = false;
+                payButton.textContent = originalText;
             }
         } catch (err) {
             console.error("Polling error:", err);

@@ -72,7 +72,7 @@ if(form){
                 
                 // Reload or redirect to trigger the router's bypass
                 window.location.reload(); 
-            }else if(statusData.success && statusData.status === 'PENDING'){
+            }else if(statusData.success && statusData.status === 'FAILED'){
                 clearInterval(pollInterval); // Stop polling
                 alert("Payment Failed. Please check your phone and try again.");
                 payButton.disabled = false;

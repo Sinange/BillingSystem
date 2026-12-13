@@ -57,33 +57,35 @@ if(form){
             payButton.textContent = "Check your phone for PIN prompt...";
             if (result.success && result.checkoutRequestId) {
               alert("STK push sent! Please enter your M-Pesa PIN on your phone.");
-    
-    const checkoutId = result.checkoutRequestId;
+             const checkoutId = result.checkoutRequestId;
 
     // Start polling the server every 3 seconds to check if payment cleared
-    const pollInterval = setInterval(async () => {
+         const pollInterval = setInterval(async () => {
         try {
             const statusRes = await fetch(`/status/${checkoutId}`, { cache: 'no-store' });
             const statusData = await statusRes.json();
 
-            if (statusData.success && statusData.status === 'SUCCESS') {
+            if (statusData.status === 'SUCCESS') {
                 clearInterval(pollInterval); // Stop polling
                 alert("Payment successful! Connecting to internet...");
                 
                 // Reload or redirect to trigger the router's bypass
                 window.location.reload(); 
-            }else if(statusData.success && statusData.status === 'FAILED'){
+            } else if (['FAILED', 'CANCELLED'].includes(statusData.status)) {
                 clearInterval(pollInterval); // Stop polling
-                alert("Payment Failed. Please check your phone and try again.");
                 payButton.disabled = false;
                 payButton.textContent = originalText;
+                alert(statusData.status === 'CANCELLED'
+                    ? "Payment was cancelled. You can try again."
+                    : "Payment failed. You can try again.");
             }
         } catch (err) {
             console.error("Polling error:", err);
         }
     }, 3000); // Checks every 3 seconds
             }else{  payButton.disabled = false;
-            payButton.textContent = originalText;}
+            payButton.textContent = originalText;
+        }
         } catch (err) {
             console.error(err);
             payButton.disabled = false;

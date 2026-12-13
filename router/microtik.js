@@ -58,10 +58,10 @@ router.post('/callback', async (req, res) => {
         const callbackData = req.body?.Body?.stkCallback; 
         const resultCode = callbackData.ResultCode;
         const checkoutRequestID = callbackData.CheckoutRequestID;
+        const record = await microtikSchema.findOne({ checkoutRequestID });
 
         if (resultCode === 0) {
             console.log('Payment successful:', callbackData);
-            const record=await microtikSchema.findOne({checkoutRequestID:checkoutRequestID})
             // const record = getPending(checkoutRequestID);
             if (!record || !record.macAddress) {
                 console.error('Error: MAC address not found for CheckoutRequestID:', checkoutRequestID);

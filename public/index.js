@@ -63,7 +63,7 @@ if(form){
     // Start polling the server every 3 seconds to check if payment cleared
     const pollInterval = setInterval(async () => {
         try {
-            const statusRes = await fetch(`/status/${checkoutId}`);
+            const statusRes = await fetch(`/status/${checkoutId}`, { cache: 'no-store' });
             const statusData = await statusRes.json();
 
             if (statusData.success && statusData.status === 'SUCCESS') {

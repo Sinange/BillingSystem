@@ -151,6 +151,7 @@ router.post('/router/ack', requireRouterToken, async (req, res) => {
 });
 
 router.get('/status/:checkoutId',async (req, res) => {
+    res.set('Cache-Control', 'no-store');
     const { checkoutId } = req.params;
        const record = await microtikSchema.findOne({checkoutRequestID:checkoutId});
     // const record = getPending(checkoutId);
@@ -163,9 +164,10 @@ router.get('/status/:checkoutId',async (req, res) => {
         return res.json({ success: true, status: 'SUCCESS' });
     }else if(record.status === 'FAILED' || record.status === 'CANCELLED'){
         return res.json({ success: true, status: 'FAILED' });
+    }else{
+        return res.json({ success: false, status: 'PENDING' });
     }
 
-    return res.json({ success: false, status: 'PENDING' });
 });
 // Get all transactions (or filter by MAC address if passed as query parameter)
 router.get('/transactions', async (req, res) => {

@@ -1,5 +1,5 @@
 /system script add name=render-billing-sync policy=read,write,test source={
-    :local apiUrl "https://billingsystem-v6r7.onrender.com/router"
+    :local apiUrl "https://billing.sinange.com/router"
     :local apiToken "REPLACE_WITH_LONG_RANDOM_TOKEN"
     :local response [/tool fetch url=($apiUrl . "/pending") http-header-field=("Authorization: Bearer " . $apiToken) output=user as-value]
     :local jobs [:deserialize from=json value=($response->"data")]

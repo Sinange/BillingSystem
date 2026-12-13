@@ -128,7 +128,7 @@ you get that by using
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 2. On the MikroTik, import or paste the commands in [`routeros-sync.rsc`](routeros-sync.rsc). Replace `REPLACE_WITH_LONG_RANDOM_TOKEN` with the token from Render.
-3. The script runs every 10 seconds. Ensure the router has DNS and HTTPS access to `billingsystem-v6r7.onrender.com`, and that its clock is correct for TLS.
+3. The script runs every 10 seconds. Ensure the router has DNS and HTTPS access to `billing.sinange.com`, and that its clock is correct for TLS.
 
 The script requires RouterOS v7. For better isolation, create a dedicated RouterOS user/policy for the script rather than using the router administrator account. The router polls for paid transactions and acknowledges an action only after applying it, so temporary connectivity failures leave the action available for retry.
 
@@ -148,7 +148,7 @@ npm run dev
 
 ```where they appear
 DARAJATOR_CALLBACK_URL=https://hm85s7nf-3000.eun1.devtunnels.ms/callback
-const response = await fetch('https://hm85s7nf-3000.eun1.devtunnels.ms/pay',
+const response = await fetch('https://hm85s7nf-3000.eun1.devtunnels.ms/pay',{});
 const statusRes = await fetch(`https://hm85s7nf-3000.eun1.devtunnels.ms/status/${checkoutId}`);
 const url = `https://hm85s7nf-3000.eun1.devtunnels.ms/transactions?mac=${clientMac}`;
 ```

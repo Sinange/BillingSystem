@@ -78,6 +78,10 @@ router.post('/callback', async (req, res) => {
             console.log('Payment saved; MikroTik will retrieve it from the router sync endpoint:', checkoutRequestID);
         } else {
             console.log('Payment failed or cancelled:', callbackData);
+              if (record) {
+                record.status = Number(resultCode) === 1032 ? 'CANCELLED' : 'FAILED';
+                await record.save();
+            }
         } 
 
         return res.status(200).json({ ResultCode: 0, ResultDesc: "Accepted" });
@@ -157,6 +161,8 @@ router.get('/status/:checkoutId',async (req, res) => {
 
     if (record.status === 'SUCCESS') {
         return res.json({ success: true, status: 'SUCCESS' });
+    }else if(record.status === 'FAILED' || record.status === 'CANCELLED'){
+        return res.json({ success: true, status: 'FAILED' });
     }
 
     return res.json({ success: false, status: 'PENDING' });

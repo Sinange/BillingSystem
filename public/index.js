@@ -329,6 +329,8 @@ function showLogin(){
             });
         });
     }
+}else{
+    showLogin();
 }
  }
 

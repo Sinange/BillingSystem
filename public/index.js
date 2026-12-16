@@ -142,3 +142,194 @@ fetch(url)
     })
     .catch(err => console.error('Error fetching transactions:', err));
 }
+function showLogin(){
+     const  loadNavbar=document.querySelector(".navbar");
+        if(loadNavbar){
+            loadNavbar.innerHTML=`
+         <img src="logo.jpg" alt="Logo" class="logo">
+     <a href="./login.html" class="menu">Home</a>
+      <a href="./admin.html" class="menu">Login</a>
+     <a href="./transcation.html" class="menu">Transactions</a> `;
+    }
+   const  loginContainer=document.querySelector(".registers");
+   if(loginContainer){
+     loginContainer.innerHTML=`
+     <div class="login-container">
+         <h2>Admin Login</h2>
+            <p>Please enter your credentials to access the admin panel.</p> 
+              <p id="message"></p> 
+            <form id="register" method="POST">
+            <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+                 </div>
+                <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+         </div>
+      
+     `;
+        const adminForm = document.getElementById('register');
+        if(adminForm){
+        adminForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();     
+        
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+     });  
+                            
+                            const result = await response.json();
+                            const messageElement = document.getElementById('message');
+                            if (result.success) {
+                                messageElement.style.color = 'green';
+                                messageElement.textContent = result.message;
+                                setTimeout(() => {
+                                    messageElement.textContent = '';
+                                }, 3000); // Clear message after 3 seconds
+                                await showDashboard(); // Call the function to display the dashboard
+                            } else {
+                                setTimeout(() => {
+                                    messageElement.textContent = '';
+                                }, 3000); // Clear message after 3 seconds
+                                messageElement.style.color = 'red'; 
+                                messageElement.textContent = `Registration failed: ${result.message}`;
+                            }
+                           
+                                        
+                        } catch (error) {
+                            console.error('Error during registration:', error);
+                            alert('An error occurred during registration. Please try again.');
+                            }
+                        });}
+}
+}
+
+ async function showDashboard(){
+    const  res=await fetch("/summary", { cache: 'no-store' });
+    const summaryData = await res.json().catch(() => ({}));
+    const data = summaryData.data || {};
+    if(res.status===401){
+        console.log(summaryData.message);   
+        showLogin();
+        return;
+    }else if(res.status===200){
+        const  loadNavbar=document.querySelector(".navbar");
+        if(loadNavbar){
+            loadNavbar.innerHTML=`
+         <img src="logo.jpg" alt="Logo" class="logo">
+     <a href="./login.html" class="menu">Home</a>
+      <a href="./admin.html" class="menu" style="display: none;">Login</a>
+     <a href="./transcation.html" class="menu">Transactions</a> 
+     <button id="logoutBtn" class="menu">Logout</button>
+     `;
+        const logoutBtn = document.getElementById('logoutBtn');
+        if(logoutBtn){
+            logoutBtn.addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/logout', {       
+                     method: 'GET', cache: 'no-store' });
+                    const result = await response.json();
+                    if (result.success) {
+                       console.log(result.message);
+                        showLogin(); // Show login form after logout
+                    } else {
+                        alert('Logout failed: ' + result.message);
+                    }
+                    }catch (error) {
+                    console.error('Error during logout:', error);
+                }
+        })
+            
+            }
+        }
+        const  loginContainer=document.querySelector(".registers");
+          let  summaryHtml="";
+        if(loginContainer){
+        const summaryArray = data.summary || [];
+            summaryHtml+=`
+          <div class="dash-container">
+        <div class="dash">Username:<strong>${data.username || 'N/A'}</strong></div>
+           <div class="dash">Amount:<strong>${data.collected || 'N/A'}</strong></div>
+               <div class="dash">Amount Today:<strong>${
+                summaryArray.filter(record => {
+                    const today = new Date();
+                    const recordDate = new Date(record.createdAt);
+                    return recordDate.toDateString() === today.toDateString();
+                }).reduce((acc, record) => acc + (record.planName ? ({"30min":5,"1hr":10,"2hrs":20,"3hrs":30,"4hrs":40,"5hrs":50,"10hrs":100,"1day":200,"4day":250,"7day":350,"15day":500,"1month":1000}[record.planName] || 0) : 0), 0) || '0'
+
+               }</strong></div>
+             </div> 
+        <div class="data">
+            <table>
+                <caption>Recent Updates</caption>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+        summaryArray.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach(record => {
+          summaryHtml += `  
+          <tr>
+                <td>Plan: ${record.planName || 'N/A'}</td>
+                <td>Receipt:${record.mpesaReceiptNumber || 'N/A'}</td>
+                <td>${new Date(record.createdAt).toLocaleDateString()}</td>
+                <td>${new Date(record.createdAt).toLocaleTimeString()}</td>
+                <td>${record.status || 'N/A'}</td>
+                <td><button class="deleteButton" data-id="${record._id}">Delete</button></td>
+            </tr>
+            </tr>
+         `;
+    })
+    summaryHtml += `
+                </tbody>
+            </table>
+        </div>
+    `;
+
+         loginContainer.innerHTML=summaryHtml;
+         const deleteButtons = document.querySelectorAll('.deleteButton');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', async (event) => {
+                const recordId = event.target.dataset.id;
+                if (!confirm('Are you sure you want to delete this record?')) {
+                    return;
+                }
+                try {
+                    const response = await fetch(`/delete/${recordId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        alert(result.message);
+                        showDashboard(); // Refresh the dashboard after deletion
+                    } else {
+                        alert('Deletion failed: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Error during deletion:', error);
+                }
+            });
+        });
+    }
+}
+ }
+
+showDashboard();

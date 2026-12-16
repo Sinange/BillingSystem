@@ -125,6 +125,7 @@ header{
     display: flex;
     justify-content: space-around;
     background-color: green;
+    flex:1 1 wrap;
     align-items: center;
     padding: 10px 20px;
 }
@@ -197,18 +198,6 @@ header{
     background-color: #f1f8f1;
     box-shadow: 0 4px 10px rgba(76, 175, 80, 0.15);
 }
-/* Highlight style when the radio input inside it is checked */
-/* .package:has(input[type="radio"]:checked) {
-    border-color: green;
-    background-color: #f1f8f1;
-    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.15);
-} */
-
-/* .package input[type="radio"] {
-    margin-bottom: 8px;
-    accent-color: green;
-    transform: scale(1.1);
-} */
 
 /* Phone Input & Pay Button Section */
 .packagebutton {
@@ -266,10 +255,12 @@ header{
     margin: 40px auto;
     padding: 30px;
     border-radius: 8px;
-    border: 2px solid #ddd;
+    border: 2px solid #000;
     box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
-
+.login-container input{
+    border: 1px solid #000;
+}
 .login-container h2 {
     font-size: 24px;
     color: #333;
@@ -358,6 +349,7 @@ th, td {
     border-bottom: 1px solid #eee;
 }
 
+
 th {
     background-color: green;
     color: white;
@@ -365,7 +357,7 @@ th {
 }
 
 tr:hover {
-    background-color: #f1f8f1;
+    background-color: green;
 }
 
 .deleteButton {
@@ -435,4 +427,44 @@ table {
     width: 100%;
     border-collapse: collapse;
     white-space: nowrap; /* Prevents text inside table cells from wrapping awkwardly */
+}
+.dash-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px;
+   gap: 20px;
+    flex: 1 1 wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.dash {
+    border: 1px solid green;
+    border-radius: 20px;
+    width: 100%;
+    height: auto;
+    padding: 20px;  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+#logoutBtn,.deleteButton{
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+@media (width<= 375px) {
+    .dash-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+ .navbar a:nth-child(4) {
+       display: none;
+    }
 }

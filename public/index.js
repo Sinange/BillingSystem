@@ -214,6 +214,7 @@ function showLogin(){
 }
 
  async function showDashboard(){
+    try{
     const  res=await fetch("/summary", { cache: 'no-store' });
     const summaryData = await res.json().catch(() => ({}));
     const data = summaryData.data || {};
@@ -330,6 +331,10 @@ function showLogin(){
         });
     }
 }else{
+    showLogin();
+}
+ }catch(error){
+    console.error('Error fetching summary:', error);
     showLogin();
 }
  }

@@ -228,7 +228,7 @@ function showLogin(){
             loadNavbar.innerHTML=`
          <img src="logo.jpg" alt="Logo" class="logo">
      <a href="./login.html" class="menu">Home</a>
-      <a href="./admin.html" class="menu" style="display: none;">Login</a>
+      <a href="./admin.html" class="menu" ">Dashboard</a>
      <a href="./transcation.html" class="menu">Transactions</a> 
      <button id="logoutBtn" class="menu">Logout</button>
      `;

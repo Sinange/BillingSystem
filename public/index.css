@@ -468,3 +468,11 @@ table {
        display: none;
     }
 }
+@media (width<= 475px) {
+ .navbar {
+     flex-wrap: nowrap;
+     overflow-x: auto;
+     gap: 8px 14px;
+    }
+}
+
